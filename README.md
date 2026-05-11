@@ -1,6 +1,6 @@
 # PostHog Engineering Impact Dashboard
 
-> **Who are the top 5 most impactful engineers at PostHog — and why?**
+> **Who are the top 5 most impactful engineers at PostHog - and why?**
 
 A single-page interactive dashboard answering this question by analyzing 90 days of merged PR data from [PostHog/posthog](https://github.com/PostHog/posthog).
 
