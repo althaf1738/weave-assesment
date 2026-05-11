@@ -1,0 +1,25 @@
+# Secrets
+.env
+
+# Generated data (large / sensitive)
+data/raw-data.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Node
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+
+# Logs & temp
+*.log
+*.txt
+
+# OS
+.DS_Store
+
+ dashboard/.playwright-cli/

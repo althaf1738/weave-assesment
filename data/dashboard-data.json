@@ -1,0 +1,674 @@
+{
+  "metadata": {
+    "repo": "PostHog/posthog",
+    "dateRange": {
+      "start": "2026-02-09",
+      "end": "2026-05-10"
+    },
+    "totalPRs": 7230,
+    "totalEngineers": 161,
+    "scoredEngineers": 30,
+    "botsExcluded": 11,
+    "botPRsExcluded": 569,
+    "revertsDetected": 10,
+    "noRevertsInDataset": false
+  },
+  "teamStats": {
+    "prsByCategory": {
+      "chore": 1431,
+      "bugfix": 2825,
+      "refactor": 189,
+      "feature": 2664,
+      "performance": 63,
+      "infrastructure": 18,
+      "documentation": 24,
+      "uncategorized": 16
+    },
+    "totalReviews": 27448,
+    "averagePRsPerEngineer": 44.9,
+    "revertsDetected": 10
+  },
+  "dimensions": [
+    {
+      "id": "shipped_impact",
+      "name": "Shipped Product Impact",
+      "weight": 0.3,
+      "description": "Category-weighted value of merged PRs. Features and security work score highest; chores and docs score lowest."
+    },
+    {
+      "id": "effort",
+      "name": "Engineering Effort",
+      "weight": 0.2,
+      "description": "Complexity of work based on diff size buckets (capped to prevent lockfile inflation) and cross-area multiplier for PRs spanning multiple product areas."
+    },
+    {
+      "id": "ownership",
+      "name": "Ownership & Critical Areas",
+      "weight": 0.2,
+      "description": "Depth of contribution in critical PostHog modules (HogQL, ingestion, core models weighted 1.5x) combined with breadth across product areas."
+    },
+    {
+      "id": "review",
+      "name": "Review & Collaboration",
+      "weight": 0.15,
+      "description": "Quality-weighted review contributions. CHANGES_REQUESTED scores highest. Multiplied by number of unique teammates reviewed and area spread."
+    },
+    {
+      "id": "durability",
+      "name": "Code Durability & Quality",
+      "weight": 0.15,
+      "description": "Ratio of meaningful PRs (features + fixes) to total PRs, penalized for reverted code, with bonus for identifying and reverting broken code."
+    }
+  ],
+  "topEngineers": [
+    {
+      "rank": 1,
+      "login": "andrewm4894",
+      "avatarUrl": "https://avatars.githubusercontent.com/andrewm4894",
+      "compositeScore": 80.5,
+      "totalPRs": 245,
+      "totalReviews": 148,
+      "dimensions": {
+        "shipped_impact": {
+          "raw": 12.56,
+          "normalized": 0.936,
+          "weighted": 28.1,
+          "details": {
+            "bugfix": 71,
+            "chore": 37,
+            "feature": 135,
+            "documentation": 1,
+            "performance": 1
+          }
+        },
+        "effort": {
+          "raw": 44.52,
+          "normalized": 0.878,
+          "weighted": 17.6,
+          "details": {
+            "small": 46,
+            "trivial": 131,
+            "medium": 40,
+            "large": 25,
+            "very_large": 3,
+            "crossAreaPRs": 104
+          }
+        },
+        "ownership": {
+          "raw": 0.8,
+          "normalized": 0.766,
+          "weighted": 15.3,
+          "details": {
+            "primaryArea": "Product Code",
+            "primaryAreaPRs": 104,
+            "areasCount": 43,
+            "areaBreakdown": {
+              "Product Code": 104,
+              "Workflow Engine": 64,
+              "API Layer": 15,
+              ".Pi/Readme.Md": 1,
+              "Core Data Models": 10,
+              "CI/CD Config": 2,
+              "Frontend Queries": 6,
+              "Frontend Platform": 1,
+              "Background Tasks": 5,
+              "Enterprise Features": 3,
+              "Node Services": 9,
+              "CDP / Data Pipelines": 1,
+              "Dev Tools": 6,
+              "Microservices": 6,
+              "Documentation": 1,
+              "Frontend Product UI": 1,
+              "Pyproject.Toml": 1,
+              "Shared Libraries": 2,
+              "Session Replay": 5,
+              "Dockerfile.Llm Analytics": 2
+            }
+          }
+        },
+        "review": {
+          "raw": 13.81,
+          "normalized": 0.612,
+          "weighted": 9.2,
+          "details": {
+            "prsReviewed": 148,
+            "uniqueAuthorsReviewed": 36,
+            "areasReviewed": 36,
+            "approvals": 147,
+            "changesRequested": 0,
+            "commentOnly": 1
+          }
+        },
+        "durability": {
+          "raw": 0.907,
+          "normalized": 0.69,
+          "weighted": 10.3,
+          "details": {
+            "meaningfulPRRatio": 0.845,
+            "revertedPRs": 0,
+            "revertAuthored": 0
+          }
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "login": "pauldambra",
+      "avatarUrl": "https://avatars.githubusercontent.com/pauldambra",
+      "compositeScore": 78.0,
+      "totalPRs": 336,
+      "totalReviews": 145,
+      "dimensions": {
+        "shipped_impact": {
+          "raw": 13.23,
+          "normalized": 1.0,
+          "weighted": 30.0,
+          "details": {
+            "feature": 85,
+            "chore": 64,
+            "performance": 23,
+            "bugfix": 161,
+            "refactor": 2,
+            "infrastructure": 1
+          }
+        },
+        "effort": {
+          "raw": 44.96,
+          "normalized": 0.89,
+          "weighted": 17.8,
+          "details": {
+            "trivial": 192,
+            "small": 87,
+            "large": 19,
+            "medium": 37,
+            "very_large": 1,
+            "crossAreaPRs": 184
+          }
+        },
+        "ownership": {
+          "raw": 0.72,
+          "normalized": 0.599,
+          "weighted": 12.0,
+          "details": {
+            "primaryArea": "Frontend Product UI",
+            "primaryAreaPRs": 77,
+            "areasCount": 55,
+            "areaBreakdown": {
+              "Posthog/Middleware.Py": 3,
+              "Frontend Product UI": 77,
+              "Shared Libraries": 17,
+              "Frontend Queries": 24,
+              "E2E Tests": 1,
+              "Posthog/Test": 2,
+              "Frontend (Other)": 52,
+              "Workflow Engine": 9,
+              "Core Data Models": 11,
+              "API Layer": 25,
+              "Posthog/Rbac": 1,
+              "Posthog/Apps.Py": 1,
+              "Product Code": 19,
+              "Posthog/Views.Py": 1,
+              "Frontend Platform": 54,
+              ".Agents/Skills": 2,
+              "Enterprise Features": 13,
+              "Posthog/Utils.Py": 1,
+              "Posthog/Clickhouse": 1,
+              "Node Services": 1,
+              "CI/CD Config": 2,
+              "Posthog/Admin": 1,
+              "Query Engine (HogQL)": 1,
+              "Microservices": 1,
+              "Scripts": 1,
+              "Docker Compose.Hobby.Yml": 1,
+              "Session Replay": 10,
+              "Posthog/Hogql Queries": 1,
+              ".Claude/Commands": 1,
+              "Toolbar": 1,
+              "Query Engine": 1
+            }
+          }
+        },
+        "review": {
+          "raw": 13.52,
+          "normalized": 0.598,
+          "weighted": 9.0,
+          "details": {
+            "prsReviewed": 145,
+            "uniqueAuthorsReviewed": 45,
+            "areasReviewed": 69,
+            "approvals": 126,
+            "changesRequested": 0,
+            "commentOnly": 19
+          }
+        },
+        "durability": {
+          "raw": 0.886,
+          "normalized": 0.619,
+          "weighted": 9.3,
+          "details": {
+            "meaningfulPRRatio": 0.81,
+            "revertedPRs": 0,
+            "revertAuthored": 0
+          }
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "login": "rafaeelaudibert",
+      "avatarUrl": "https://avatars.githubusercontent.com/rafaeelaudibert",
+      "compositeScore": 76.2,
+      "totalPRs": 123,
+      "totalReviews": 260,
+      "dimensions": {
+        "shipped_impact": {
+          "raw": 9.12,
+          "normalized": 0.549,
+          "weighted": 16.5,
+          "details": {
+            "bugfix": 33,
+            "feature": 66,
+            "chore": 10,
+            "refactor": 12,
+            "performance": 2
+          }
+        },
+        "effort": {
+          "raw": 44.9,
+          "normalized": 0.889,
+          "weighted": 17.8,
+          "details": {
+            "trivial": 50,
+            "large": 19,
+            "small": 28,
+            "medium": 15,
+            "very_large": 11,
+            "crossAreaPRs": 82
+          }
+        },
+        "ownership": {
+          "raw": 0.78,
+          "normalized": 0.718,
+          "weighted": 14.4,
+          "details": {
+            "primaryArea": "Frontend Product UI",
+            "primaryAreaPRs": 34,
+            "areasCount": 68,
+            "areaBreakdown": {
+              "Product Code": 15,
+              "Frontend Product UI": 34,
+              "Query Engine (HogQL)": 1,
+              "Core Data Models": 8,
+              "Enterprise Features": 1,
+              "Frontend (Other)": 9,
+              "API Layer": 11,
+              "Microservices": 13,
+              "Shared Libraries": 11,
+              "Frontend Platform": 3,
+              "Frontend Queries": 6,
+              "Generated Files": 1,
+              "Posthog/Middleware.Py": 1,
+              "Workflow Engine": 1,
+              "Posthog/Admin": 1,
+              "CI/CD Config": 3,
+              ".Agents/Skills": 1,
+              ".Test Durations": 1,
+              "Rust Services": 1,
+              "Background Tasks": 1
+            }
+          }
+        },
+        "review": {
+          "raw": 24.22,
+          "normalized": 1.0,
+          "weighted": 15.0,
+          "details": {
+            "prsReviewed": 260,
+            "uniqueAuthorsReviewed": 47,
+            "areasReviewed": 70,
+            "approvals": 213,
+            "changesRequested": 31,
+            "commentOnly": 16
+          }
+        },
+        "durability": {
+          "raw": 0.951,
+          "normalized": 0.837,
+          "weighted": 12.6,
+          "details": {
+            "meaningfulPRRatio": 0.919,
+            "revertedPRs": 0,
+            "revertAuthored": 0
+          }
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "login": "mariusandra",
+      "avatarUrl": "https://avatars.githubusercontent.com/mariusandra",
+      "compositeScore": 71.2,
+      "totalPRs": 97,
+      "totalReviews": 124,
+      "dimensions": {
+        "shipped_impact": {
+          "raw": 8.54,
+          "normalized": 0.47,
+          "weighted": 14.1,
+          "details": {
+            "bugfix": 50,
+            "chore": 2,
+            "refactor": 1,
+            "feature": 43,
+            "uncategorized": 1
+          }
+        },
+        "effort": {
+          "raw": 44.86,
+          "normalized": 0.888,
+          "weighted": 17.8,
+          "details": {
+            "small": 30,
+            "trivial": 18,
+            "medium": 32,
+            "large": 12,
+            "very_large": 5,
+            "crossAreaPRs": 67
+          }
+        },
+        "ownership": {
+          "raw": 0.79,
+          "normalized": 0.75,
+          "weighted": 15.0,
+          "details": {
+            "primaryArea": "Query Engine (HogQL)",
+            "primaryAreaPRs": 24,
+            "areasCount": 51,
+            "areaBreakdown": {
+              "Frontend (Other)": 2,
+              "Frontend Queries": 19,
+              "CI/CD Config": 1,
+              "Enterprise Features": 5,
+              "Frontend Product UI": 28,
+              "Workflow Engine": 1,
+              "API Layer": 2,
+              "Product Code": 4,
+              "Query Engine (HogQL)": 24,
+              "Query Engine": 2,
+              "E2E Tests": 1,
+              "Core Data Models": 5,
+              "CDP / Data Pipelines": 2,
+              "Docker Compose.Dev.Yml": 1
+            }
+          }
+        },
+        "review": {
+          "raw": 15.37,
+          "normalized": 0.685,
+          "weighted": 10.3,
+          "details": {
+            "prsReviewed": 124,
+            "uniqueAuthorsReviewed": 40,
+            "areasReviewed": 51,
+            "approvals": 116,
+            "changesRequested": 3,
+            "commentOnly": 5
+          }
+        },
+        "durability": {
+          "raw": 0.981,
+          "normalized": 0.938,
+          "weighted": 14.1,
+          "details": {
+            "meaningfulPRRatio": 0.969,
+            "revertedPRs": 0,
+            "revertAuthored": 0
+          }
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "login": "sampennington",
+      "avatarUrl": "https://avatars.githubusercontent.com/sampennington",
+      "compositeScore": 67.4,
+      "totalPRs": 248,
+      "totalReviews": 163,
+      "dimensions": {
+        "shipped_impact": {
+          "raw": 9.74,
+          "normalized": 0.627,
+          "weighted": 18.8,
+          "details": {
+            "bugfix": 89,
+            "chore": 72,
+            "refactor": 20,
+            "feature": 61,
+            "documentation": 2,
+            "performance": 4
+          }
+        },
+        "effort": {
+          "raw": 43.8,
+          "normalized": 0.858,
+          "weighted": 17.2,
+          "details": {
+            "trivial": 90,
+            "small": 89,
+            "medium": 62,
+            "large": 7,
+            "crossAreaPRs": 122
+          }
+        },
+        "ownership": {
+          "raw": 0.79,
+          "normalized": 0.74,
+          "weighted": 14.8,
+          "details": {
+            "primaryArea": "Frontend Product UI",
+            "primaryAreaPRs": 129,
+            "areasCount": 26,
+            "areaBreakdown": {
+              "Frontend (Other)": 16,
+              "Frontend Product UI": 129,
+              "Frontend Platform": 45,
+              "Frontend Queries": 24,
+              "Query Engine (HogQL)": 3,
+              "Shared Libraries": 1,
+              "API Layer": 4,
+              "Product Code": 2,
+              "Posthog/Caching": 1,
+              "Posthog/Hogql Queries": 6,
+              "Funnel Engine": 2,
+              "Posthog/Udf Versioner.Py": 1,
+              "Posthog/User Scripts": 1,
+              "Workflow Engine": 1,
+              ".Agents/Skills": 1,
+              "Query Engine": 2,
+              "Posthog/Errors.Py": 1,
+              "E2E Tests": 5,
+              "Docker Compose.Dev.Yml": 1,
+              "Posthog/Test": 1,
+              "Core Data Models": 1
+            }
+          }
+        },
+        "review": {
+          "raw": 15.79,
+          "normalized": 0.704,
+          "weighted": 10.6,
+          "details": {
+            "prsReviewed": 163,
+            "uniqueAuthorsReviewed": 22,
+            "areasReviewed": 32,
+            "approvals": 152,
+            "changesRequested": 2,
+            "commentOnly": 9
+          }
+        },
+        "durability": {
+          "raw": 0.821,
+          "normalized": 0.403,
+          "weighted": 6.0,
+          "details": {
+            "meaningfulPRRatio": 0.702,
+            "revertedPRs": 0,
+            "revertAuthored": 0
+          }
+        }
+      }
+    }
+  ],
+  "allEngineers": [
+    {
+      "login": "andrewm4894",
+      "compositeScore": 80.5,
+      "totalPRs": 245
+    },
+    {
+      "login": "pauldambra",
+      "compositeScore": 78.0,
+      "totalPRs": 336
+    },
+    {
+      "login": "rafaeelaudibert",
+      "compositeScore": 76.2,
+      "totalPRs": 123
+    },
+    {
+      "login": "mariusandra",
+      "compositeScore": 71.2,
+      "totalPRs": 97
+    },
+    {
+      "login": "sampennington",
+      "compositeScore": 67.4,
+      "totalPRs": 248
+    },
+    {
+      "login": "jonmcwest",
+      "compositeScore": 64.8,
+      "totalPRs": 127
+    },
+    {
+      "login": "skoob13",
+      "compositeScore": 64.8,
+      "totalPRs": 155
+    },
+    {
+      "login": "webjunkie",
+      "compositeScore": 64.6,
+      "totalPRs": 219
+    },
+    {
+      "login": "dmarticus",
+      "compositeScore": 62.0,
+      "totalPRs": 123
+    },
+    {
+      "login": "MattPua",
+      "compositeScore": 62.0,
+      "totalPRs": 137
+    },
+    {
+      "login": "eli-r-ph",
+      "compositeScore": 60.9,
+      "totalPRs": 95
+    },
+    {
+      "login": "MattBro",
+      "compositeScore": 57.8,
+      "totalPRs": 120
+    },
+    {
+      "login": "Gilbert09",
+      "compositeScore": 57.6,
+      "totalPRs": 124
+    },
+    {
+      "login": "ablaszkiewicz",
+      "compositeScore": 56.6,
+      "totalPRs": 82
+    },
+    {
+      "login": "fercgomes",
+      "compositeScore": 56.5,
+      "totalPRs": 85
+    },
+    {
+      "login": "yasen-posthog",
+      "compositeScore": 54.2,
+      "totalPRs": 100
+    },
+    {
+      "login": "veryayskiy",
+      "compositeScore": 52.2,
+      "totalPRs": 132
+    },
+    {
+      "login": "thmsobrmlr",
+      "compositeScore": 51.0,
+      "totalPRs": 143
+    },
+    {
+      "login": "haacked",
+      "compositeScore": 50.8,
+      "totalPRs": 127
+    },
+    {
+      "login": "richardsolomou",
+      "compositeScore": 50.4,
+      "totalPRs": 81
+    },
+    {
+      "login": "TueHaulund",
+      "compositeScore": 49.9,
+      "totalPRs": 99
+    },
+    {
+      "login": "vdekrijger",
+      "compositeScore": 47.5,
+      "totalPRs": 89
+    },
+    {
+      "login": "jurajmajerik",
+      "compositeScore": 47.4,
+      "totalPRs": 134
+    },
+    {
+      "login": "tatoalo",
+      "compositeScore": 44.6,
+      "totalPRs": 85
+    },
+    {
+      "login": "gustavohstrassburger",
+      "compositeScore": 44.4,
+      "totalPRs": 78
+    },
+    {
+      "login": "lricoy",
+      "compositeScore": 44.2,
+      "totalPRs": 85
+    },
+    {
+      "login": "robbie-c",
+      "compositeScore": 41.5,
+      "totalPRs": 117
+    },
+    {
+      "login": "adamleithp",
+      "compositeScore": 36.5,
+      "totalPRs": 111
+    },
+    {
+      "login": "sakce",
+      "compositeScore": 28.0,
+      "totalPRs": 136
+    },
+    {
+      "login": "Twixes",
+      "compositeScore": 17.4,
+      "totalPRs": 99
+    }
+  ]
+}
