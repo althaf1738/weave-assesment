@@ -4,13 +4,13 @@
 
 A single-page interactive dashboard answering this question by analyzing 90 days of merged PR data from [PostHog/posthog](https://github.com/PostHog/posthog).
 
-**🔗 Live Dashboard:** [ADD YOUR VERCEL URL HERE]
+**🔗 Live Dashboard:** https://weave-assesment.vercel.app/
 
 ---
 
 ## Approach
 
-Every engineer knows that counting lines of code or commits doesn't capture real impact. Instead, I defined **5 dimensions of engineering impact** — each answering a different question an engineering leader would ask — and combined them into a transparent, explainable composite score.
+Every engineer knows that counting lines of code or commits doesn't capture real impact. Instead, I defined **5 dimensions of engineering impact** - each answering a different question an engineering leader would ask - and combined them into a transparent, explainable composite score.
 
 | Dimension | Weight | Question It Answers |
 |---|---|---|
@@ -20,18 +20,18 @@ Every engineer knows that counting lines of code or commits doesn't capture real
 | Review & Collaboration | 15% | Who improved other engineers' work? |
 | Code Durability & Quality | 15% | Did their code survive? How focused is their work? |
 
-Every score on the dashboard is fully traceable — click any dimension to see the exact numbers that produced it.
+Every score on the dashboard is fully traceable - click any dimension to see the exact numbers that produced it.
 
 ---
 
 ## Why These Dimensions
 
-- **Shipped Impact**: PostHog follows conventional commits (`feat`, `fix`, `perf`...). Parsing these gives us PR value without guessing — a feature PR is worth 10× a chore.
-- **Effort**: Diff size alone is misleading (one lockfile bump = 50k lines). Capping complexity at 7 points and using the *lower* of file-count vs line-count bucket prevents inflation.
-- **Ownership**: Engineers who own HogQL, the ingestion pipeline, or core models carry disproportionate system risk. We weight these areas 1.5× to reflect that.
-- **Review**: CHANGES_REQUESTED (1.5 pts) scores more than rubber-stamp approvals (0.5 pts). Multiplied by teammate breadth and area spread — a senior who reviews across 9 engineers in 4 areas scores much higher than one who reviews only their own team.
-- **Durability**: Reverts reveal broken code. The meaningful work ratio (features + fixes + perf + infra + security + refactors ÷ total PRs) captures focus quality even when there are no reverts.
-
+- **Shipped Product Impact (30%)**: - The most direct measure of value delivered. PostHog follows conventional commits, so every PR self-declares its type: (`feat`, `fix`, `perf`...). We weight these by product value - a feature PR (1.0) that adds new functionality is worth 10× a chore PR (0.1) that bumps a dependency. Bug fixes score 0.8 because they directly affect users. Performance and security score 0.9-1.0 because they protect the product. This is the largest weight because ultimately, what you ship is what matters.
+- **Effort Effort (20%)**: Not all PRs are equal difficulty. A 2-file typo fix and a 25-file architectural refactor shouldn't score the same. We bucket PRs by complexity (Trivial through Very Large) and cap at 7 points so one giant migration can't dominate. We use the lower of file-count vs line-count bucket to prevent lockfile inflation - a PR touching 2 files but changing 50k lines is a lockfile update, not complex engineering. Cross-area PRs get a 1.3-1.5× multiplier because changing both backend and frontend in one PR requires broader system understanding.
+- **Ownership & Critical Areas (20%)**: An engineer consistently improving HogQL (the query engine that powers all of PostHog's analytics) carries more system risk than one making scattered small changes. We map every PR to a product area using file paths and weight areas by criticality: core systems like HogQL, ingestion, and data models at 1.5×, business-critical systems like API and enterprise features at 1.2×, and standard product features at 1.0×. The score combines depth (how concentrated they are in their primary area) with breadth (how many areas they touch), because both deep specialists and broad architects are valuable.
+- **Review & Collaboration (20%)**: Engineers who make other engineers better are force multipliers. But not all reviews are equal - clicking "Approve" without reading the code (0.5 pts) is not the same as filing CHANGES_REQUESTED with detailed feedback (1.5 pts). We use the reviewer's best action per PR, then multiply by how many unique teammates they reviewed (breadth across people) and how many product areas they reviewed across (breadth across code). This surfaces engineers who unblock the entire team, not just their immediate squad.
+- **Durability & Quality (15%)**: Shipping fast means nothing if your code breaks. We detect reverts by scanning PR bodies for GitHub's auto-generated "Reverts #N" pattern, penalizing the original author and crediting whoever caught the issue. The meaningful work ratio (features + fixes + performance + infra + security + refactors ÷ total PRs) measures focus - an engineer at 90% meaningful work is more impactful than one at 60% who pads their count with chores and docs. Volume is dampened so the score reflects quality, not just activity.
+  
 ## What's NOT Measured (and Why)
 
 - **Lines of code**: A 50k-line lockfile bump is not engineering impact.
@@ -46,13 +46,13 @@ Every score on the dashboard is fully traceable — click any dimension to see t
 Analyzed **7,230 merged PRs** from **161 engineers** over 90 days using:
 - **GitHub GraphQL API** (Pass 1): All merged PRs with reviews, labels, branch names
 - **GitHub REST API** (Pass 2): File paths for top 30 engineers' PRs (~3,932 calls, async batched at 15 concurrent)
-- **Bot filtering**: Excluded `[bot]`, `dependabot`, `renovate`, `github-actions`, `posthog-bot`, `graphite-app`, `stale` — both by username pattern and GitHub's `Bot` type
+- **Bot filtering**: Excluded `[bot]`, `dependabot`, `renovate`, `github-actions`, `posthog-bot`, `graphite-app`, `stale` - both by username pattern and GitHub's `Bot` type
 
 ---
 
 ## Methodology Details
 
-### PR Classification (4-level priority)
+### PR Classification (4-level priority) (Dimension 1)
 1. **Conventional commit prefix** in title: `feat(hogql):` → Feature (1.0)
 2. **GitHub labels** with category keywords
 3. **Branch name prefix**: `fix/`, `feat/`, `hotfix/`...
@@ -104,7 +104,7 @@ Score = `avg quality × √(PRs reviewed) × author breadth (1.0–1.5×) × are
 
 Meaningful categories: feature, bugfix, performance, infrastructure, security, refactor.
 
-Volume factor = `min(√total_PRs / √50, 1.0)` — reaches full weight at 50 PRs, capped beyond that. This prevents engineers with 3 perfect PRs from outscoring steady contributors while not penalizing anyone with 50+ PRs.
+Volume factor = `min(√total_PRs / √50, 1.0)` - reaches full weight at 50 PRs, capped beyond that. This prevents engineers with 3 perfect PRs from outscoring steady contributors while not penalizing anyone with 50+ PRs.
 
 Revert detection scans all PR bodies for GitHub's auto-generated `Reverts #NNNN` pattern.
 
@@ -114,7 +114,7 @@ quality      = min(base_quality + revert_bonus × 0.1, 1.0)
 score        = quality × vol_factor
 ```
 
-Authoring reverts gives a small additive bonus (max 0.1) — it can't rescue a low quality score but acknowledges the value of identifying broken code.
+Authoring reverts gives a small additive bonus (max 0.1) - it can't rescue a low quality score but acknowledges the value of identifying broken code.
 
 ### Normalization
 - Dimensions 1–4: `log1p` compression + min-max normalization (prevents outliers from compressing the middle)
@@ -165,7 +165,7 @@ posthog-impact/
 
 ## Running Locally
 
-The dashboard uses pre-computed data — no API calls needed to view it:
+The dashboard uses pre-computed data - no API calls needed to view it:
 
 ```bash
 cd dashboard && npm install && npm run dev
@@ -176,7 +176,7 @@ To re-run the full data pipeline (requires a GitHub personal access token with p
 ```bash
 echo "GITHUB_TOKEN=ghp_your_token" > .env
 pip3 install aiohttp requests
-python3 scripts/fetch-data.py        # ~10 min (GraphQL + async REST)
+python3 scripts/fetch-data.py        # ~20 min (GraphQL + async REST)
 python3 scripts/process-scores.py    # ~5 sec
 cp data/dashboard-data.json dashboard/src/data.json
 cd dashboard && npm run dev
@@ -186,9 +186,8 @@ cd dashboard && npm run dev
 
 ## Known Limitations
 
-- **File path analysis** limited to top 30 engineers by initial composite score — fetching all 7,230 PRs' file paths would require 7,230+ REST calls
-- **Review depth** approximated by comment character length (>50 chars = substantive approval; >100 chars = substantive comment) — not a perfect proxy
-- **Cross-repo contributions** not captured (only `PostHog/posthog` analyzed)
+- **File path analysis** limited to top 30 engineers by initial composite score - fetching all 7,230 PRs' file paths would require 7,230+ REST calls
+- **Review depth** approximated by comment character length (>50 chars = substantive approval; >100 chars = substantive comment) - not a perfect proxy
 - **Multiple GitHub accounts** for the same person treated as separate engineers
 - **Inline review comments** (line-level) not counted; only PR-level reviews
 - **Area criticality weights** assigned based on architectural judgment, not empirical measurement
